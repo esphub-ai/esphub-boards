@@ -88,6 +88,21 @@ test("validateBoardRecord enforces required bootloader and spec consistency", ()
     }),
   );
 
+  // 4 MiB flash boards are allowed; < 4 MiB is rejected
+  const ok4mb = validateBoardRecord("doit/esp32-devkit-v1", {
+    ...validBoard,
+    bootloader: "esp32-4mb",
+    spec: { soc: "esp32", flash_mb: 4, flash_bus: "quad", psram: null, console: "uart" },
+  });
+  assert.equal(ok4mb.flash_mb, 4);
+  assert.throws(() =>
+    validateBoardRecord("acme/tiny", {
+      ...validBoard,
+      bootloader: "esp32-2mb",
+      spec: { soc: "esp32", flash_mb: 2, flash_bus: "quad", psram: null, console: "uart" },
+    }),
+  );
+
   // Non-HTTPS product_url is rejected
   assert.throws(() =>
     validateBoardRecord("waveshare/test", { ...validBoard, product_url: "http://example.com" }),
