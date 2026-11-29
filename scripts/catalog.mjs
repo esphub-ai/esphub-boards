@@ -99,8 +99,8 @@ export function validateBoardRecord(id, raw) {
   if (typeof soc !== "string" || !socPattern.test(soc)) {
     throw new Error(`Board ${id}: invalid spec.soc "${soc}"`);
   }
-  if (!Number.isSafeInteger(flash_mb) || flash_mb < 8) {
-    throw new Error(`Board ${id}: spec.flash_mb must be an integer >= 8`);
+  if (!Number.isSafeInteger(flash_mb) || flash_mb < 4) {
+    throw new Error(`Board ${id}: spec.flash_mb must be an integer >= 4`);
   }
   if (flash_bus !== "quad" && flash_bus !== "octal") {
     throw new Error(`Board ${id}: spec.flash_bus must be "quad" or "octal"`);
