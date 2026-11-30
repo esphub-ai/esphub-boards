@@ -1,0 +1,13 @@
+{
+  "name": "HUZZAH32 Feather",
+  "model": "Adafruit HUZZAH32 ESP32 Feather",
+  "product_url": "https://www.adafruit.com/product/3405",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

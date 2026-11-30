@@ -1,0 +1,13 @@
+{
+  "name": "Atom-Lite",
+  "model": "M5Stack Atom-Lite",
+  "product_url": "https://shop.m5stack.com/products/atom-lite-esp32-development-kit",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

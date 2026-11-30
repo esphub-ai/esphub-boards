@@ -1,0 +1,13 @@
+{
+  "name": "ESP32 DevKit V1",
+  "model": "DOIT ESP32 DevKit V1",
+  "product_url": "https://github.com/TronixLab/DOIT_ESP32_DevKit-v1_30P",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

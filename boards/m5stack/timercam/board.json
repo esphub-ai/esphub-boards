@@ -1,0 +1,13 @@
+{
+  "name": "TimerCamera",
+  "model": "M5Stack TimerCamera",
+  "product_url": "https://shop.m5stack.com/products/esp32-psram-timer-camera-ov3660",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "console": "uart"
+  }
+}

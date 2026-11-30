@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-C6-Touch-LCD-1.47",
+  "model": "Waveshare ESP32-C6-Touch-LCD-1.47",
+  "product_url": "https://www.waveshare.com/esp32-c6-touch-lcd-1.47.htm",
+  "bootloader": "esp32c6-8mb",
+  "spec": {
+    "soc": "esp32c6",
+    "flash_mb": 8,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

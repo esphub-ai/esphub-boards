@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-S3-Zero-N4R2",
+  "model": "Waveshare ESP32-S3-Zero-N4R2",
+  "product_url": "https://www.waveshare.com/esp32-s3-zero.htm",
+  "bootloader": "esp32s3-4mb",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "console": "usb-serial-jtag"
+  }
+}

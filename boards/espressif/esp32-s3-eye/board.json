@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-S3-EYE",
+  "model": "Espressif ESP32-S3-EYE",
+  "product_url": "https://docs.espressif.com/projects/esp-board-manager/en/latest/references/boards/esp32_s3_eye.html",
+  "bootloader": "esp32s3-8mb",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 8,
+    "flash_bus": "quad",
+    "psram": "octal",
+    "console": "usb-serial-jtag"
+  }
+}

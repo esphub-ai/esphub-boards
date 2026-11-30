@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-C6-Zero",
+  "model": "Waveshare ESP32-C6-Zero",
+  "product_url": "https://www.waveshare.com/product/esp32-c6-zero.htm",
+  "bootloader": "esp32c6-8mb",
+  "spec": {
+    "soc": "esp32c6",
+    "flash_mb": 8,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

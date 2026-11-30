@@ -1,0 +1,13 @@
+{
+  "name": "Atom-Echo",
+  "model": "M5Stack Atom-Echo",
+  "product_url": "https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

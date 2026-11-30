@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-DevKitC-32E 4MB",
+  "model": "Espressif ESP32-DevKitC-32E 4MB",
+  "product_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}
