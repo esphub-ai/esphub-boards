@@ -1,0 +1,13 @@
+{
+  "name": "Stamp-C5",
+  "model": "M5Stack Stamp-C5",
+  "product_url": "https://docs.m5stack.com/en/core/Stamp-C5",
+  "bootloader": "esp32c5-4mb",
+  "spec": {
+    "soc": "esp32c5",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

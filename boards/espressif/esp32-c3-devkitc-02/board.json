@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-C3-DevKitC-02",
+  "model": "Espressif ESP32-C3-DevKitC-02",
+  "product_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitc-02/user_guide.html",
+  "bootloader": "esp32c3-4mb-uart",
+  "spec": {
+    "soc": "esp32c3",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "StickC-Plus",
+  "model": "M5Stack StickC-Plus",
+  "product_url": "https://shop.m5stack.com/products/m5stickc-plus-esp32-pico-mini-iot-development-kit",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

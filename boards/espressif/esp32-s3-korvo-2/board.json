@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-S3-Korvo-2",
+  "model": "Espressif ESP32-S3-Korvo-2",
+  "product_url": "https://docs.espressif.com/projects/esp-adf/en/latest/multimedia-boards/dev-boards/user-guide-esp32-s3-korvo-2.html",
+  "bootloader": "esp32s3-16mb-uart",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": "octal",
+    "console": "uart"
+  }
+}

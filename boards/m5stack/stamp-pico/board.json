@@ -1,0 +1,13 @@
+{
+  "name": "Stamp-Pico",
+  "model": "M5Stack Stamp-Pico",
+  "product_url": "https://shop.m5stack.com/products/m5stamp-pico-mate-with-pin-headers",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

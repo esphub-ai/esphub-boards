@@ -1,0 +1,13 @@
+{
+  "name": "XIAO ESP32-C6",
+  "model": "Seeed Studio XIAO ESP32-C6",
+  "product_url": "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html",
+  "bootloader": "esp32c6-4mb",
+  "spec": {
+    "soc": "esp32c6",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

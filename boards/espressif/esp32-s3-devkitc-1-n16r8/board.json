@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-S3-DevKitC-1 N16R8",
+  "model": "Espressif ESP32-S3-DevKitC-1 N16R8",
+  "product_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+  "bootloader": "esp32s3-16mb",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": "octal",
+    "console": "usb-serial-jtag"
+  }
+}

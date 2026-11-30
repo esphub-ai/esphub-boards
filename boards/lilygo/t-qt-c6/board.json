@@ -1,0 +1,13 @@
+{
+  "name": "T-QT C6",
+  "model": "LILYGO T-QT C6",
+  "product_url": "https://wiki.lilygo.cc/products/other/t-qt-c6/",
+  "bootloader": "esp32c6-4mb",
+  "spec": {
+    "soc": "esp32c6",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

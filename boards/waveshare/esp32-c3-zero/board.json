@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-C3-Zero",
+  "model": "Waveshare ESP32-C3-Zero",
+  "product_url": "https://www.waveshare.com/esp32-c3-zero.htm",
+  "bootloader": "esp32c3-4mb",
+  "spec": {
+    "soc": "esp32c3",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

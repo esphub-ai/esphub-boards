@@ -1,0 +1,13 @@
+{
+  "name": "Stamp-C3U",
+  "model": "M5Stack Stamp-C3U",
+  "product_url": "https://shop.m5stack.com/products/m5stamp-c3u-mate-with-pin-headers",
+  "bootloader": "esp32c3-4mb",
+  "spec": {
+    "soc": "esp32c3",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

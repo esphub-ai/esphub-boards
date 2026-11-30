@@ -1,0 +1,13 @@
+{
+  "name": "Unit ACSSR",
+  "model": "M5Stack Unit ACSSR",
+  "product_url": "https://docs.m5stack.com/en/unit/acssr",
+  "bootloader": "esp32c3-4mb-uart",
+  "spec": {
+    "soc": "esp32c3",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

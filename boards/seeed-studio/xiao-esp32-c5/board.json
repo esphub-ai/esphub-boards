@@ -1,0 +1,13 @@
+{
+  "name": "XIAO ESP32-C5",
+  "model": "Seeed Studio XIAO ESP32-C5",
+  "product_url": "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C5-p-6609.html",
+  "bootloader": "esp32c5-8mb",
+  "spec": {
+    "soc": "esp32c5",
+    "flash_mb": 8,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "console": "usb-serial-jtag"
+  }
+}

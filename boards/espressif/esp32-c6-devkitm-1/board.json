@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-C6-DevKitM-1",
+  "model": "Espressif ESP32-C6-DevKitM-1",
+  "product_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitm-1/user_guide.html",
+  "bootloader": "esp32c6-4mb",
+  "spec": {
+    "soc": "esp32c6",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

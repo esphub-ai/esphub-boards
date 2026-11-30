@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-S3-BOX-Lite",
+  "model": "Espressif ESP32-S3-BOX-Lite",
+  "product_url": "https://docs.espressif.com/projects/esp-board-manager/en/latest/references/boards/esp32_s3_box_lite.html",
+  "bootloader": "esp32s3-16mb",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": "octal",
+    "console": "usb-serial-jtag"
+  }
+}
