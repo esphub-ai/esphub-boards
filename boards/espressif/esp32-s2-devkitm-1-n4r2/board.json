@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-S2-DevKitM-1-N4R2",
+  "model": "Espressif ESP32-S2-DevKitM-1-N4R2",
+  "product_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitm-1/user_guide.html",
+  "bootloader": "esp32s2-4mb-uart",
+  "spec": {
+    "soc": "esp32s2",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "console": "uart"
+  }
+}

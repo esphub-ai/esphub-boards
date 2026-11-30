@@ -108,8 +108,9 @@ export function validateBoardRecord(id, raw) {
   if (psram !== null && psram !== "quad" && psram !== "octal") {
     throw new Error(`Board ${id}: spec.psram must be "quad", "octal", or null`);
   }
-  if (consoleType !== "usb-serial-jtag" && consoleType !== "uart") {
-    throw new Error(`Board ${id}: spec.console must be "usb-serial-jtag" or "uart"`);
+  const nativeConsole = soc === "esp32s2" ? "usb-cdc" : "usb-serial-jtag";
+  if (consoleType !== nativeConsole && consoleType !== "uart") {
+    throw new Error(`Board ${id}: spec.console must be "${nativeConsole}" or "uart"`);
   }
 
   const expectedPrefix = `${soc}-${flash_mb}mb`;

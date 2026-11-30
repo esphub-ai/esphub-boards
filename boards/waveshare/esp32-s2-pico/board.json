@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-S2-Pico",
+  "model": "Waveshare ESP32-S2-Pico",
+  "product_url": "https://www.waveshare.com/wiki/ESP32-S2-Pico",
+  "bootloader": "esp32s2-4mb",
+  "spec": {
+    "soc": "esp32s2",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "console": "usb-cdc"
+  }
+}
