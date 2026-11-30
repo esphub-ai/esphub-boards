@@ -1,0 +1,13 @@
+{
+  "name": "T3 LoRa32 V1.6.1",
+  "model": "LILYGO T3 LoRa32 V1.6.1",
+  "product_url": "https://lilygo.cc/en-us/products/lora3",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}

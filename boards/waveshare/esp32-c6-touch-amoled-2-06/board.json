@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-C6-Touch-AMOLED-2.06",
+  "model": "Waveshare ESP32-C6-Touch-AMOLED-2.06",
+  "product_url": "https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm",
+  "bootloader": "esp32c6-16mb",
+  "spec": {
+    "soc": "esp32c6",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}
