@@ -1,0 +1,13 @@
+{
+  "name": "Unit CardKB2",
+  "model": "M5Stack Unit CardKB2",
+  "product_url": "https://docs.m5stack.com/en/unit/Unit_CardKB2",
+  "bootloader": "esp32c61-4mb",
+  "spec": {
+    "soc": "esp32c61",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

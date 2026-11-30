@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-C6-DEV-KIT-N8",
+  "model": "Waveshare ESP32-C6-DEV-KIT-N8",
+  "product_url": "https://www.waveshare.com/esp32-c6-dev-kit-n8.htm",
+  "bootloader": "esp32c6-8mb",
+  "spec": {
+    "soc": "esp32c6",
+    "flash_mb": 8,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

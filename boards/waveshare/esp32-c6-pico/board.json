@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-C6-Pico",
+  "model": "Waveshare ESP32-C6-Pico",
+  "product_url": "https://docs.waveshare.com/ESP32-C6-Pico",
+  "bootloader": "esp32c6-4mb",
+  "spec": {
+    "soc": "esp32c6",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "usb-serial-jtag"
+  }
+}

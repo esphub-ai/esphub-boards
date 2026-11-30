@@ -1,0 +1,13 @@
+{
+  "name": "StickC",
+  "model": "M5Stack StickC",
+  "product_url": "https://docs.m5stack.com/en/core/StickC",
+  "bootloader": "esp32-4mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": null,
+    "console": "uart"
+  }
+}
