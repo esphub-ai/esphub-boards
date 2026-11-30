@@ -31,6 +31,7 @@ The board ID (`<vendor>/<slug>`) and `vendor` are derived from the directory pat
 ```
 
 - `bootloader` is required and must match `spec` (`${soc}-${flash_mb}mb`, `-opi` for octal flash, `-uart` for UART console on chips whose default console is USB-Serial-JTAG).
+- ESP32-S2 native USB boards use `console: "usb-cdc"`. ESP32-S2 boards with an external USB-to-UART bridge use the `-uart` bootloader variant.
 - Optional fields: `product_url` (`https://` URL), `display_order` (integer or `null`).
 
 ## Validation and sync

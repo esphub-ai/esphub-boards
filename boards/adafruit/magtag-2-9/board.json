@@ -1,0 +1,13 @@
+{
+  "name": "MagTag 2.9-inch",
+  "model": "Adafruit MagTag 2.9-inch",
+  "product_url": "https://www.adafruit.com/product/4800",
+  "bootloader": "esp32s2-4mb",
+  "spec": {
+    "soc": "esp32s2",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "console": "usb-cdc"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ESP32-S2-LCD-0.96",
+  "model": "Waveshare ESP32-S2-LCD-0.96",
+  "product_url": "https://www.waveshare.com/wiki/ESP32-S2-LCD-0.96",
+  "bootloader": "esp32s2-4mb",
+  "spec": {
+    "soc": "esp32s2",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "console": "usb-cdc"
+  }
+}

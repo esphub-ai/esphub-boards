@@ -111,6 +111,25 @@ test("validateBoardRecord enforces required bootloader and spec consistency", ()
   );
 });
 
+test("ESP32-S2 records bind native USB CDC and UART to the right profiles", () => {
+  const board = {
+    ...validBoard,
+    bootloader: "esp32s2-4mb",
+    spec: { soc: "esp32s2", flash_mb: 4, flash_bus: "quad", psram: "quad", console: "usb-cdc" },
+  };
+  assert.equal(validateBoardRecord("waveshare/test", board).console, "usb-cdc");
+  const uart = { ...board, spec: { ...board.spec, console: "uart" } };
+  assert.throws(() => validateBoardRecord("waveshare/test", uart), /conflicts with spec.console/);
+  assert.equal(
+    validateBoardRecord("waveshare/test", { ...uart, bootloader: "esp32s2-4mb-uart" }).console,
+    "uart",
+  );
+  assert.throws(
+    () => validateBoardRecord("waveshare/test", { ...board, spec: { ...board.spec, console: "usb-serial-jtag" } }),
+    /spec.console/,
+  );
+});
+
 test("validateWebp and loadBoards reject invalid photos or unexpected files", async () => {
   validateWebp(minimalWebp());
   assert.throws(() => validateWebp(Buffer.from("not a webp")));
