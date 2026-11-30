@@ -38,8 +38,10 @@ test("repository boards catalog passes full validation", async () => {
   const mosaico = boards.find((b) => b.id === "espressif/esp-mosaico");
   assert.equal(mosaico?.console, "uart");
   assert.equal("preview" in mosaico, false);
-  const noPhoto = boards.find((b) => b.id === "lilygo/t-embed-plus-v2");
-  assert.equal(noPhoto?.has_photo, false);
+  assert.equal(
+    boards.every((b) => b.has_photo),
+    true,
+  );
 });
 
 test("validateBoardRecord enforces required bootloader and spec consistency", () => {
@@ -118,6 +120,9 @@ test("validateWebp and loadBoards reject invalid photos or unexpected files", as
     const boardDir = join(dir, "acme", "devkit");
     await mkdir(boardDir, { recursive: true });
     await writeFile(join(boardDir, "board.json"), JSON.stringify(validBoard));
+    const [withoutPhoto] = await loadBoards(dir);
+    assert.equal(withoutPhoto.has_photo, false);
+
     await writeFile(join(boardDir, "photo.webp"), minimalWebp());
     const [board] = await loadBoards(dir);
     assert.equal(board.id, "acme/devkit");
