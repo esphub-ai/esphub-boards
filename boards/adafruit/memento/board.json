@@ -31,7 +31,7 @@
     ],
     "audio": {
       "mics": 1,
-      "speaker": false
+      "speaker": true
     },
     "power": {
       "battery_mah": 0
