@@ -10,6 +10,12 @@ boards/<vendor>/<slug>/
 └── photo.webp    # Optional product photo (WebP)
 ```
 
+## Schema and controlled vocabulary
+
+- [`schema/board.schema.json`](schema/board.schema.json) and [`schema/soc.schema.json`](schema/soc.schema.json) are the canonical JSON Schema (Draft 2020-12) definitions for `boards/<vendor>/<slug>/board.json` and `socs/<soc>.json`.
+- `scripts/catalog.mjs` reads its allowed fields and enum values (including `radios[].chip` per radio type, `radios[].band`, and `cameras[].sensor`) directly from these schema files, and CI verifies both schemas on every pull request and push.
+- When a new board introduces a genuinely new radio chip, LoRa band or camera sensor, add its canonical lowercase slug to `schema/board.schema.json` in the same PR so synonyms cannot creep in.
+
 ## `board.json` schema
 
 The board ID (`<vendor>/<slug>`) and `vendor` are derived from the directory path.

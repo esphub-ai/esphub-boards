@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esphub.ai/schemas/soc.schema.json",
+  "title": "EspHub SoC Capability Profile",
+  "description": "Canonical schema and controlled vocabulary for socs/<soc>.json. scripts/catalog.mjs reads field lists and enum values directly from this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "cpu", "wifi", "bt", "ieee802154"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable SoC name such as ESP32-S3."
+    },
+    "cpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arch", "cores", "mhz"],
+      "properties": {
+        "arch": { "$ref": "#/$defs/arch" },
+        "cores": { "type": "integer", "minimum": 1 },
+        "mhz": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "wifi": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gen", "bands", "phy"],
+          "properties": {
+            "gen": { "$ref": "#/$defs/wifiGen" },
+            "bands": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/wifiBand" }
+            },
+            "phy": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/wifiPhy" }
+            }
+          }
+        }
+      ]
+    },
+    "bt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modes", "le"],
+      "properties": {
+        "modes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/btMode" }
+        },
+        "le": {
+          "oneOf": [
+            { "$ref": "#/$defs/bleVersion" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "ieee802154": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/ieee802154" }
+    }
+  },
+  "$defs": {
+    "arch": {
+      "type": "string",
+      "enum": ["xtensa", "riscv"]
+    },
+    "wifiGen": {
+      "type": "string",
+      "enum": ["4", "5", "6", "6e", "7"]
+    },
+    "wifiBand": {
+      "type": "string",
+      "enum": ["2.4", "5", "6"]
+    },
+    "wifiPhy": {
+      "type": "string",
+      "enum": ["a", "b", "g", "n", "ac", "ax", "be"]
+    },
+    "btMode": {
+      "type": "string",
+      "enum": ["le", "classic", "le-audio"]
+    },
+    "bleVersion": {
+      "type": "string",
+      "enum": ["4.2", "5", "5.3", "5.4"]
+    },
+    "ieee802154": {
+      "type": "string",
+      "enum": ["thread", "zigbee"]
+    }
+  }
+}
