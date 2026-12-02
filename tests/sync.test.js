@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import postgres from "postgres";
-import { syncBoardsToDatabase, syncPhotoToR2 } from "../scripts/sync.mjs";
+import { syncBoardsToDatabase, syncPhotoToR2, syncSocsToDatabase } from "../scripts/sync.mjs";
 
 test("syncPhotoToR2 skips matching ETag, uploads changed bytes, and verifies read-back", async () => {
   const bytes = Buffer.from("RIFF\x0c\x00\x00\x00WEBPVP8L\x00\x00\x00\x00", "latin1");
@@ -78,7 +78,9 @@ test(
           flash_mb: 16,
           flash_bus: "quad",
           psram: "octal",
+          psram_mb: null,
           console: "usb-serial-jtag",
+          hardware: {},
           bootloader: "esp32s3-16mb",
           product_url: "https://example.com/a",
           has_photo: true,
@@ -115,6 +117,54 @@ test(
         const [rowB2] = await tx`SELECT retired FROM esphub.boards WHERE id = 'sync-test/board-b'`;
         assert.equal(rowB2.retired, false);
 
+        // PSRAM size and hardware annotations are synced and change-detected
+        const annotated = {
+          ...boardA,
+          psram: "quad",
+          psram_mb: 8,
+          hardware: { displays: [{ tech: "lcd", touch: true, size: 2 }], cameras: [] },
+        };
+        const r5 = await syncBoardsToDatabase(tx, [annotated, boardB]);
+        assert.equal(r5.changed, 1);
+        assert.equal((await syncBoardsToDatabase(tx, [annotated, boardB])).changed, 0);
+        const [rowA2] = await tx`SELECT psram_mb, hardware FROM esphub.boards WHERE id = 'sync-test/board-a'`;
+        assert.equal(rowA2.psram_mb, 8);
+        assert.deepEqual(rowA2.hardware, annotated.hardware);
+
+        throw rollback;
+      });
+    } catch (error) {
+      if (error !== rollback) throw error;
+    } finally {
+      await sql.end();
+    }
+  },
+);
+
+test(
+  "syncSocsToDatabase upserts SoC profiles and reports only real changes",
+  { skip: !process.env.TEST_DATABASE_URL },
+  async () => {
+    const sql = postgres(process.env.TEST_DATABASE_URL, { max: 1, prepare: false });
+    const rollback = Symbol("rollback");
+    const profile = {
+      cpu: { arch: "riscv", cores: 1, mhz: 96 },
+      wifi: null,
+      bt: { modes: ["le"], le: "5.3" },
+      ieee802154: ["thread", "zigbee"],
+    };
+    try {
+      await sql.begin(async (tx) => {
+        const h2 = { id: "esp32h2", name: "ESP32-H2", profile };
+        assert.deepEqual(await syncSocsToDatabase(tx, [h2]), { total: 1, changed: 1 });
+        assert.deepEqual(await syncSocsToDatabase(tx, [h2]), { total: 1, changed: 0 });
+
+        const faster = { ...h2, profile: { ...profile, cpu: { ...profile.cpu, mhz: 128 } } };
+        assert.equal((await syncSocsToDatabase(tx, [faster])).changed, 1);
+        const [row] = await tx`SELECT name, profile FROM esphub.socs WHERE id = 'esp32h2'`;
+        assert.equal(row.name, "ESP32-H2");
+        assert.equal(row.profile.cpu.mhz, 128);
+        await assert.rejects(() => syncSocsToDatabase(tx, []), /empty SoC list/);
         throw rollback;
       });
     } catch (error) {

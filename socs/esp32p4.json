@@ -1,0 +1,14 @@
+{
+  "name": "ESP32-P4",
+  "cpu": {
+    "arch": "riscv",
+    "cores": 2,
+    "mhz": 400
+  },
+  "wifi": null,
+  "bt": {
+    "modes": [],
+    "le": null
+  },
+  "ieee802154": []
+}

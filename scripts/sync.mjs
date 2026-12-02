@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AwsClient } from "aws4fetch";
 import postgres from "postgres";
-import { loadBoards } from "./catalog.mjs";
+import { loadCatalog } from "./catalog.mjs";
 
 const defaultBucket = "esphub-firmware";
 const photoConcurrency = 8;
@@ -69,6 +69,27 @@ export async function syncPhotos(boards, { client, endpoint, bucket = defaultBuc
   return { checked: photographed.length, uploaded };
 }
 
+// Upserts SoC capability profiles. Profiles are never deleted: boards keep
+// referencing them by ID, and the publisher role has no DELETE privilege.
+export async function syncSocsToDatabase(tx, socs) {
+  if (!socs.length) {
+    throw new Error("Refusing to sync an empty SoC list");
+  }
+  await tx`SELECT pg_advisory_xact_lock(hashtext('esphub.socs'))`;
+  const upserted = await tx`
+    INSERT INTO esphub.socs (id, name, profile, updated_at)
+    SELECT id, name, profile, now()
+    FROM jsonb_to_recordset(${tx.json(socs)}::jsonb) AS s(id text, name text, profile jsonb)
+    ON CONFLICT (id) DO UPDATE SET
+      name = excluded.name,
+      profile = excluded.profile,
+      updated_at = now()
+    WHERE (esphub.socs.name, esphub.socs.profile)
+      IS DISTINCT FROM (excluded.name, excluded.profile)
+    RETURNING id`;
+  return { total: socs.length, changed: upserted.length };
+}
+
 export async function syncBoardsToDatabase(tx, boards) {
   if (!boards.length) {
     throw new Error("Refusing to sync an empty board list");
@@ -79,12 +100,12 @@ export async function syncBoardsToDatabase(tx, boards) {
 
   const upserted = await tx`
     INSERT INTO esphub.boards (
-      id, vendor, name, model, soc, flash_mb, flash_bus, psram, console,
-      bootloader, product_url, has_photo, retired, display_order, updated_at
+      id, vendor, name, model, soc, flash_mb, flash_bus, psram, psram_mb, console,
+      hardware, bootloader, product_url, has_photo, retired, display_order, updated_at
     )
     SELECT
-      id, vendor, name, model, soc, flash_mb, flash_bus, psram, console,
-      bootloader, product_url, has_photo, false, display_order, now()
+      id, vendor, name, model, soc, flash_mb, flash_bus, psram, psram_mb, console,
+      hardware, bootloader, product_url, has_photo, false, display_order, now()
     FROM jsonb_to_recordset(${tx.json(rows)}::jsonb) AS b(
       id text,
       vendor text,
@@ -94,7 +115,9 @@ export async function syncBoardsToDatabase(tx, boards) {
       flash_mb integer,
       flash_bus text,
       psram text,
+      psram_mb integer,
       console text,
+      hardware jsonb,
       bootloader text,
       product_url text,
       has_photo boolean,
@@ -108,7 +131,9 @@ export async function syncBoardsToDatabase(tx, boards) {
       flash_mb = excluded.flash_mb,
       flash_bus = excluded.flash_bus,
       psram = excluded.psram,
+      psram_mb = excluded.psram_mb,
       console = excluded.console,
+      hardware = excluded.hardware,
       bootloader = excluded.bootloader,
       product_url = excluded.product_url,
       has_photo = excluded.has_photo,
@@ -123,7 +148,9 @@ export async function syncBoardsToDatabase(tx, boards) {
       esphub.boards.flash_mb,
       esphub.boards.flash_bus,
       esphub.boards.psram,
+      esphub.boards.psram_mb,
       esphub.boards.console,
+      esphub.boards.hardware,
       esphub.boards.bootloader,
       esphub.boards.product_url,
       esphub.boards.has_photo,
@@ -137,7 +164,9 @@ export async function syncBoardsToDatabase(tx, boards) {
       excluded.flash_mb,
       excluded.flash_bus,
       excluded.psram,
+      excluded.psram_mb,
       excluded.console,
+      excluded.hardware,
       excluded.bootloader,
       excluded.product_url,
       excluded.has_photo,
@@ -163,8 +192,8 @@ if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  const boardsDir = fileURLToPath(new URL("../boards", import.meta.url));
-  const boards = await loadBoards(boardsDir);
+  const rootDir = fileURLToPath(new URL("..", import.meta.url));
+  const { socs, boards } = await loadCatalog(rootDir);
 
   const endpoint = process.env.FIRMWARE_R2_ENDPOINT;
   const accessKeyId =
@@ -196,12 +225,17 @@ if (
     `Photos: checked ${photos.checked}, uploaded ${photos.uploaded}.`,
   );
 
-  // 2. Sync all boards into esphub.boards inside a single transaction.
+  // 2. Sync SoC profiles, then boards, in one transaction so a board never
+  //    references a SoC whose profile is not published yet.
   const sql = postgres(databaseUrl, { max: 1, prepare: false });
   try {
-    const db = await sql.begin((tx) => syncBoardsToDatabase(tx, boards));
+    const db = await sql.begin(async (tx) => ({
+      socs: await syncSocsToDatabase(tx, socs),
+      boards: await syncBoardsToDatabase(tx, boards),
+    }));
     console.log(
-      `Database: synced ${db.total} boards (${db.changed} changed, ${db.retired} retired).`,
+      `Database: synced ${db.socs.total} SoC profiles (${db.socs.changed} changed) and ` +
+        `${db.boards.total} boards (${db.boards.changed} changed, ${db.boards.retired} retired).`,
     );
   } finally {
     await sql.end();

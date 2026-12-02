@@ -1,0 +1,18 @@
+{
+  "name": "ESP32",
+  "cpu": {
+    "arch": "xtensa",
+    "cores": 2,
+    "mhz": 240
+  },
+  "wifi": {
+    "gen": "4",
+    "bands": ["2.4"],
+    "phy": ["b", "g", "n"]
+  },
+  "bt": {
+    "modes": ["le", "classic"],
+    "le": "4.2"
+  },
+  "ieee802154": []
+}

@@ -4,7 +4,17 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { loadBoards, validateBoardRecord, validateWebp } from "../scripts/catalog.mjs";
+import {
+  checkBoardSocs,
+  loadBoards,
+  loadCatalog,
+  loadSocs,
+  validateBoardRecord,
+  validateHardware,
+  validateSchemaFiles,
+  validateSocProfile,
+  validateWebp,
+} from "../scripts/catalog.mjs";
 
 const validBoard = {
   name: "ESP32-S3-Touch-LCD-7C-Box",
@@ -32,9 +42,15 @@ function minimalWebp() {
 }
 
 test("repository boards catalog passes full validation", async () => {
-  const boardsDir = fileURLToPath(new URL("../boards", import.meta.url));
-  const boards = await loadBoards(boardsDir);
+  const rootDir = fileURLToPath(new URL("..", import.meta.url));
+  const { socs, boards } = await loadCatalog(rootDir);
   assert.ok(boards.length >= 176);
+  assert.ok(socs.some((soc) => soc.id === "esp32s3"));
+  assert.equal(
+    boards.every((b) => b.psram !== null || b.psram_mb === 0),
+    true,
+    "boards without PSRAM have a known size of 0",
+  );
   const mosaico = boards.find((b) => b.id === "espressif/esp-mosaico");
   assert.equal(mosaico?.console, "uart");
   assert.equal("preview" in mosaico, false);
@@ -149,6 +165,124 @@ test("validateWebp and loadBoards reject invalid photos or unexpected files", as
 
     await writeFile(join(boardDir, "extra.txt"), "nope");
     await assert.rejects(() => loadBoards(dir), /Unexpected file/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+const s3Profile = {
+  name: "ESP32-S3",
+  cpu: { arch: "xtensa", cores: 2, mhz: 240 },
+  wifi: { gen: "4", bands: ["2.4"], phy: ["b", "g", "n"] },
+  bt: { modes: ["le"], le: "5" },
+  ieee802154: [],
+};
+
+test("validateSocProfile accepts the query vocabulary and nothing else", () => {
+  assert.deepEqual(validateSocProfile("esp32s3", s3Profile), {
+    id: "esp32s3",
+    name: "ESP32-S3",
+    profile: {
+      cpu: s3Profile.cpu,
+      wifi: s3Profile.wifi,
+      bt: s3Profile.bt,
+      ieee802154: [],
+    },
+  });
+  const noRadio = {
+    ...s3Profile,
+    wifi: null,
+    bt: { modes: [], le: null },
+  };
+  assert.equal(validateSocProfile("esp32p4", noRadio).profile.wifi, null);
+
+  const bad = (patch, pattern) =>
+    assert.throws(() => validateSocProfile("esp32s3", { ...s3Profile, ...patch }), pattern);
+  bad({ wifi: { ...s3Profile.wifi, gen: "8" } }, /wifi.gen must be one of/);
+  bad({ wifi: { ...s3Profile.wifi, bands: ["2.4", "2.4"] } }, /duplicates/);
+  bad({ wifi: { ...s3Profile.wifi, bands: [] } }, /use "wifi": null/);
+  bad({ wifi: undefined }, /wifi must be a JSON object/);
+  bad({ bt: { modes: ["le"], le: null } }, /bt.le must be one of/);
+  bad({ bt: { modes: [], le: "5" } }, /bt.le must be null/);
+  bad({ ieee802154: ["matter"] }, /ieee802154\[\] must be one of/);
+  bad({ lora: true }, /unexpected field "lora"/);
+  assert.throws(() => validateSocProfile("ESP32", s3Profile), /Invalid SoC ID/);
+});
+
+test("spec.psram_mb is derived for boards without PSRAM and checked otherwise", () => {
+  const withSpec = (spec) =>
+    validateBoardRecord("waveshare/test", { ...validBoard, spec: { ...validBoard.spec, ...spec } });
+  assert.equal(withSpec({}).psram_mb, null, "PSRAM present, size not annotated");
+  assert.equal(withSpec({ psram_mb: 8 }).psram_mb, 8);
+  assert.throws(() => withSpec({ psram_mb: 0 }), /conflicts with spec.psram/);
+  assert.throws(() => withSpec({ psram_mb: 2.5 }), /non-negative integer/);
+  const none = validateBoardRecord("doit/esp32-devkit-v1", {
+    ...validBoard,
+    bootloader: "esp32-4mb",
+    spec: { soc: "esp32", flash_mb: 4, flash_bus: "quad", psram: null, console: "uart" },
+  });
+  assert.equal(none.psram_mb, 0);
+});
+
+test("validateHardware keeps unknown apart from absent and checks every value", () => {
+  assert.deepEqual(validateBoardRecord("waveshare/test", validBoard).hardware, {});
+  const hardware = {
+    form_factor: "wearable",
+    coprocessors: [{ soc: "esp32c6", via: "esp-hosted" }],
+    radios: [{ type: "lora", chip: "sx1262", band: ["868", "915"] }, { type: "gnss" }],
+    displays: [{ tech: "amoled", touch: true, size: 2.06, shape: "rect", color: "color" }],
+    cameras: [],
+    audio: { mics: 1, speaker: true },
+    power: { battery_mah: 1100 },
+  };
+  assert.deepEqual(
+    validateBoardRecord("waveshare/test", { ...validBoard, hardware }).hardware,
+    hardware,
+  );
+
+  const bad = (patch, pattern) =>
+    assert.throws(() => validateHardware("acme/x", { ...hardware, ...patch }), pattern);
+  bad({ form_factor: "box" }, /form_factor must be one of/);
+  bad({ displays: [{ touch: true }] }, /displays\[0\].tech must be one of/);
+  bad({ displays: [{ tech: "lcd", size: "2in" }] }, /size must be a number/);
+  bad({ radios: [{ type: "lora", band: [868] }] }, /band\[\] must be one of/);
+  bad({ radios: [{ type: "lora", band: ["868", "868"] }] }, /duplicates/);
+  bad({ radios: [{ type: "lora", chip: "sx-1262" }] }, /chip must be one of/);
+  bad({ radios: [{ type: "ir", chip: "irm56384" }] }, /unexpected field "chip"/);
+  bad({ radios: [{ type: "nfc", band: ["868"] }] }, /unexpected field "band"/);
+  bad({ cameras: [{ sensor: "OV5640" }] }, /sensor must be one of/);
+  bad({ audio: { mics: 1, speaker: "yes" } }, /speaker must be true or false/);
+  bad({ coprocessors: [{ soc: "c6" }] }, /SoC ID/);
+  bad({ wifi: { gen: "6" } }, /unexpected field "wifi"/);
+  assert.throws(() => validateHardware("acme/x", []), /must be a JSON object/);
+});
+
+test("schema/board.schema.json and schema/soc.schema.json pass schema self-check", async () => {
+  const rootDir = fileURLToPath(new URL("..", import.meta.url));
+  const { boardSchema, socSchema, vocabulary } = await validateSchemaFiles(rootDir);
+  assert.equal(boardSchema.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.equal(socSchema.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.ok(vocabulary.cameraSensor.includes("ov5640"));
+  assert.ok(vocabulary.loraBand.includes("915"));
+  assert.ok(vocabulary.radioChipsByType.lora.includes("sx1262"));
+  assert.equal(vocabulary.radioChipsByType.ir, null);
+});
+
+test("every host and co-processor SoC needs a profile", async () => {
+  const socs = [validateSocProfile("esp32s3", s3Profile)];
+  const board = validateBoardRecord("waveshare/test", validBoard);
+  checkBoardSocs([board], socs);
+  const p4 = { ...board, soc: "esp32p4" };
+  assert.throws(() => checkBoardSocs([p4], socs), /no SoC profile socs\/esp32p4.json/);
+  const hosted = { ...board, hardware: { coprocessors: [{ soc: "esp32c6" }] } };
+  assert.throws(() => checkBoardSocs([hosted], socs), /socs\/esp32c6.json/);
+
+  const dir = await mkdtemp(join(tmpdir(), "esphub-socs-test-"));
+  try {
+    await writeFile(join(dir, "esp32s3.json"), JSON.stringify(s3Profile));
+    assert.deepEqual((await loadSocs(dir)).map((soc) => soc.id), ["esp32s3"]);
+    await writeFile(join(dir, "notes.md"), "nope");
+    await assert.rejects(() => loadSocs(dir), /Unexpected entry in socs/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
