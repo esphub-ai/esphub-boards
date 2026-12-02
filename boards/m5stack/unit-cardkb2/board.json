@@ -11,7 +11,7 @@
     "console": "usb-serial-jtag"
   },
   "hardware": {
-    "form_factor": "enclosed",
+    "form_factor": "devkit",
     "radios": [],
     "displays": [],
     "cameras": [],
