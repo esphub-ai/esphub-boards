@@ -8,6 +8,29 @@
     "flash_mb": 8,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [
+      {
+        "type": "ir"
+      }
+    ],
+    "displays": [],
+    "cameras": [
+      {
+        "sensor": "gc0308",
+        "mp": 0.3
+      }
+    ],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

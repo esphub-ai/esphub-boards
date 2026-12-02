@@ -8,6 +8,33 @@
     "flash_mb": 4,
     "flash_bus": "quad",
     "psram": "quad",
+    "psram_mb": 2,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": false,
+        "size": 1.54,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [
+      {
+        "sensor": "ov5640",
+        "mp": 5
+      }
+    ],
+    "audio": {
+      "mics": 1,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

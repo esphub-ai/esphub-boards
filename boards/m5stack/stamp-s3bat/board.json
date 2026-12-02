@@ -7,7 +7,21 @@
     "soc": "esp32s3",
     "flash_mb": 8,
     "flash_bus": "quad",
-    "psram": null,
+    "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "module",
+    "radios": [],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

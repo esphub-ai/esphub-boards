@@ -9,5 +9,31 @@
     "flash_bus": "quad",
     "psram": null,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [
+      {
+        "type": "nfc",
+        "chip": "ws1850s"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": true,
+        "size": 1.28,
+        "shape": "round",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

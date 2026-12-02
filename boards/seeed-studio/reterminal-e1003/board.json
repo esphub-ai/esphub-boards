@@ -8,6 +8,28 @@
     "flash_mb": 32,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "epaper",
+        "touch": true,
+        "size": 10.3,
+        "shape": "rect",
+        "color": "gray"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 3000
+    }
   }
 }

@@ -8,6 +8,20 @@
     "flash_mb": 4,
     "flash_bus": "quad",
     "psram": "quad",
+    "psram_mb": 8,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

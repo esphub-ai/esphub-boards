@@ -8,6 +8,33 @@
     "flash_mb": 32,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": true,
+        "size": 1.45,
+        "shape": "round",
+        "color": "color"
+      }
+    ],
+    "cameras": [
+      {
+        "sensor": "ov5647",
+        "mp": 5
+      }
+    ],
+    "audio": {
+      "mics": 1,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 400
+    }
   }
 }

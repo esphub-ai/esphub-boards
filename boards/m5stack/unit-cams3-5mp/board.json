@@ -7,7 +7,26 @@
     "soc": "esp32s3",
     "flash_mb": 16,
     "flash_bus": "quad",
-    "psram": null,
+    "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [],
+    "cameras": [
+      {
+        "sensor": "py260",
+        "mp": 5
+      }
+    ],
+    "audio": {
+      "mics": 1,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

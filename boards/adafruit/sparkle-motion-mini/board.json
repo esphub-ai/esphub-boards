@@ -9,5 +9,18 @@
     "flash_bus": "quad",
     "psram": null,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 1,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }
