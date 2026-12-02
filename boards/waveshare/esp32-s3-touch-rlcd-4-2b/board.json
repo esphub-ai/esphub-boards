@@ -26,7 +26,7 @@
     "cameras": [],
     "audio": {
       "mics": 2,
-      "speaker": false
+      "speaker": true
     },
     "power": {
       "battery_mah": 0
