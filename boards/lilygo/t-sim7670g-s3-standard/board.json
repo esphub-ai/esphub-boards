@@ -1,0 +1,36 @@
+{
+  "name": "T-SIM7670G-S3-Standard",
+  "model": "LILYGO T-SIM7670G-S3-Standard",
+  "product_url": "https://lilygo.cc/products/t-sim-t-a-series-standard-edition?variant=52513685471413",
+  "bootloader": "esp32s3-16mb",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "psram_mb": 2,
+    "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [
+      {
+        "type": "cellular",
+        "chip": "sim7670g"
+      },
+      {
+        "type": "gnss",
+        "chip": "sim7670g"
+      }
+    ],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
+  }
+}
