@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esphub.ai/schemas/board.schema.json",
+  "title": "EspHub Board Definition",
+  "description": "Canonical schema and controlled vocabulary for boards/<vendor>/<slug>/board.json. scripts/catalog.mjs reads field lists and enum values directly from this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "model", "bootloader", "spec"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short display name for the board."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Full vendor + model name."
+    },
+    "product_url": {
+      "type": ["string", "null"],
+      "pattern": "^https://",
+      "description": "Official HTTPS product page URL."
+    },
+    "bootloader": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Shared bootloader set slug matching spec (${soc}-${flash_mb}mb[-opi][-uart])."
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["soc", "flash_mb", "flash_bus", "psram", "console"],
+      "properties": {
+        "soc": {
+          "type": "string",
+          "pattern": "^esp32[a-z0-9]*$",
+          "description": "Host SoC ID matching a profile in socs/<soc>.json."
+        },
+        "flash_mb": {
+          "type": "integer",
+          "minimum": 4,
+          "description": "Flash size in MiB."
+        },
+        "flash_bus": {
+          "$ref": "#/$defs/flashBus"
+        },
+        "psram": {
+          "oneOf": [
+            { "$ref": "#/$defs/psramBus" },
+            { "type": "null" }
+          ],
+          "description": "PSRAM bus type, or null if the board has no PSRAM."
+        },
+        "psram_mb": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "PSRAM size in MiB. Omit when psram is null (derived as 0)."
+        },
+        "console": {
+          "$ref": "#/$defs/consoleType"
+        }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Board-level hardware capabilities. Absent keys are unknown to queries; [], false, or 0 mean known absent.",
+      "properties": {
+        "form_factor": {
+          "$ref": "#/$defs/formFactor"
+        },
+        "coprocessors": {
+          "type": "array",
+          "description": "Onboard ESP32-series radio co-processors.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["soc"],
+            "properties": {
+              "soc": {
+                "type": "string",
+                "pattern": "^esp32[a-z0-9]*$"
+              },
+              "via": {
+                "$ref": "#/$defs/coprocessorLink"
+              }
+            }
+          }
+        },
+        "radios": {
+          "type": "array",
+          "description": "Onboard/included non-Wi-Fi/BT radios.",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/loraRadio" },
+              { "$ref": "#/$defs/cellularRadio" },
+              { "$ref": "#/$defs/gnssRadio" },
+              { "$ref": "#/$defs/nfcRadio" },
+              { "$ref": "#/$defs/irRadio" }
+            ]
+          }
+        },
+        "displays": {
+          "type": "array",
+          "description": "Built-in or bundled displays. External display driver boards sold without a panel use [].",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tech"],
+            "properties": {
+              "tech": { "$ref": "#/$defs/displayTech" },
+              "touch": { "type": "boolean" },
+              "size": {
+                "type": "number",
+                "minimum": 0.1,
+                "description": "Diagonal size in inches."
+              },
+              "shape": { "$ref": "#/$defs/displayShape" },
+              "color": { "$ref": "#/$defs/displayColor" }
+            }
+          }
+        },
+        "cameras": {
+          "type": "array",
+          "description": "Built-in or bundled cameras. Connectors without an included camera use [].",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sensor"],
+            "properties": {
+              "sensor": { "$ref": "#/$defs/cameraSensor" },
+              "mp": {
+                "type": "number",
+                "minimum": 0.01,
+                "description": "Resolution in megapixels."
+              }
+            }
+          }
+        },
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Onboard/included audio hardware (passive buzzers alone are not speakers).",
+          "properties": {
+            "mics": { "type": "integer", "minimum": 0 },
+            "speaker": { "type": "boolean" }
+          }
+        },
+        "power": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Built-in/included battery capacity in mAh (0 if no battery is included).",
+          "properties": {
+            "battery_mah": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "display_order": {
+      "type": ["integer", "null"],
+      "description": "Optional explicit catalog sort order."
+    }
+  },
+  "$defs": {
+    "flashBus": {
+      "type": "string",
+      "enum": ["quad", "octal"]
+    },
+    "psramBus": {
+      "type": "string",
+      "enum": ["quad", "octal"]
+    },
+    "consoleType": {
+      "type": "string",
+      "enum": ["uart", "usb-cdc", "usb-serial-jtag"]
+    },
+    "formFactor": {
+      "type": "string",
+      "enum": ["module", "devkit", "enclosed", "wearable"]
+    },
+    "coprocessorLink": {
+      "type": "string",
+      "enum": ["esp-hosted", "sdio", "spi", "uart"]
+    },
+    "radioType": {
+      "type": "string",
+      "enum": ["lora", "cellular", "gnss", "nfc", "ir"]
+    },
+    "loraChip": {
+      "type": "string",
+      "enum": ["lr1121", "sx1262", "sx1276", "sx1278", "sx1280"]
+    },
+    "loraBand": {
+      "type": "string",
+      "enum": ["433", "470", "868", "915", "923", "2400"]
+    },
+    "cellularChip": {
+      "type": "string",
+      "enum": ["a7670e", "ml307r-dl", "sim7670g"]
+    },
+    "gnssChip": {
+      "type": "string",
+      "enum": ["a7670e", "l76k", "max-m10s", "mia-m10q", "neo-6m", "sim7670g"]
+    },
+    "nfcChip": {
+      "type": "string",
+      "enum": ["pn532", "st25r3916", "ws1850s"]
+    },
+    "loraRadio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "lora" },
+        "chip": { "$ref": "#/$defs/loraChip" },
+        "band": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/loraBand" }
+        }
+      }
+    },
+    "cellularRadio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "cellular" },
+        "chip": { "$ref": "#/$defs/cellularChip" }
+      }
+    },
+    "gnssRadio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "gnss" },
+        "chip": { "$ref": "#/$defs/gnssChip" }
+      }
+    },
+    "nfcRadio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "nfc" },
+        "chip": { "$ref": "#/$defs/nfcChip" }
+      }
+    },
+    "irRadio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "ir" }
+      }
+    },
+    "displayTech": {
+      "type": "string",
+      "enum": ["lcd", "amoled", "oled", "epaper", "rlcd", "led-matrix"]
+    },
+    "displayShape": {
+      "type": "string",
+      "enum": ["rect", "round", "bar"]
+    },
+    "displayColor": {
+      "type": "string",
+      "enum": ["mono", "gray", "color"]
+    },
+    "cameraSensor": {
+      "type": "string",
+      "enum": ["gc0308", "gc2145", "ov2640", "ov3660", "ov5640", "ov5647", "py260"]
+    }
+  }
+}

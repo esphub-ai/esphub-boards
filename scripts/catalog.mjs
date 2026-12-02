@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { lstat, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -6,45 +7,121 @@ export const boardIdPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+
 export const socPattern = /^esp32[a-z0-9]*$/;
 export const bootloaderPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const allowedBoardKeys = new Set([
-  "name",
-  "model",
-  "product_url",
-  "bootloader",
-  "spec",
-  "hardware",
-  "display_order",
-]);
-const allowedSpecKeys = new Set([
-  "soc",
-  "flash_mb",
-  "flash_bus",
-  "psram",
-  "psram_mb",
-  "console",
-]);
+const schemaDir = new URL("../schema/", import.meta.url);
 
-// Capability vocabulary. It mirrors the EspHub board query language
-// (esphub shared/board-filter/schema.js), so every value published here can be
-// queried there. Extend both together.
-export const vocabulary = {
-  arch: ["xtensa", "riscv"],
-  wifiGen: ["4", "5", "6", "6e", "7"],
-  wifiBand: ["2.4", "5", "6"],
-  wifiPhy: ["a", "b", "g", "n", "ac", "ax", "be"],
-  btMode: ["le", "classic", "le-audio"],
-  bleVersion: ["4.2", "5", "5.3", "5.4"],
-  ieee802154: ["thread", "zigbee"],
-  formFactor: ["module", "devkit", "enclosed", "wearable"],
-  radioType: ["lora", "cellular", "gnss", "nfc", "ir"],
-  displayTech: ["lcd", "amoled", "oled", "epaper", "rlcd", "led-matrix"],
-  displayShape: ["rect", "round", "bar"],
-  displayColor: ["mono", "gray", "color"],
-  coprocessorLink: ["esp-hosted", "sdio", "spi", "uart"],
-};
+function parseSchemaFile(url, label) {
+  const raw = JSON.parse(readFileSync(url, "utf8"));
+  return checkSchemaDocument(raw, label);
+}
+
+function checkEnumDef(defs, name, label, pattern = null) {
+  const def = defs?.[name];
+  if (!def || !Array.isArray(def.enum) || !def.enum.length) {
+    throw new Error(`${label}: $defs.${name}.enum must be a non-empty array`);
+  }
+  for (const value of def.enum) {
+    if (typeof value !== "string" || !value.length) {
+      throw new Error(`${label}: $defs.${name}.enum entries must be non-empty strings`);
+    }
+    if (pattern && !pattern.test(value)) {
+      throw new Error(`${label}: $defs.${name}.enum value "${value}" has invalid format`);
+    }
+  }
+  if (new Set(def.enum).size !== def.enum.length) {
+    throw new Error(`${label}: $defs.${name}.enum has duplicates`);
+  }
+  return def.enum;
+}
+
+function checkSchemaDocument(raw, label) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error(`${label}: schema must be a JSON object`);
+  }
+  if (raw.$schema !== "https://json-schema.org/draft/2020-12/schema") {
+    throw new Error(`${label}: $schema must be JSON Schema Draft 2020-12`);
+  }
+  if (!raw.properties || typeof raw.properties !== "object") {
+    throw new Error(`${label}: missing top-level properties`);
+  }
+  if (!raw.$defs || typeof raw.$defs !== "object") {
+    throw new Error(`${label}: missing $defs`);
+  }
+  return raw;
+}
+
+function buildVocabulary(boardSchema, socSchema) {
+  const bDefs = boardSchema.$defs;
+  const sDefs = socSchema.$defs;
+  const radioType = checkEnumDef(bDefs, "radioType", "board.schema.json", segmentPattern);
+  const radioChipsByType = {};
+  const radioAllowedKeys = {};
+  for (const type of radioType) {
+    const variant = bDefs[`${type}Radio`];
+    if (!variant || variant.properties?.type?.const !== type) {
+      throw new Error(`board.schema.json: $defs.${type}Radio must define type.const = "${type}"`);
+    }
+    radioAllowedKeys[type] = Object.keys(variant.properties);
+    const chipDefName = `${type}Chip`;
+    if (variant.properties.chip) {
+      radioChipsByType[type] = checkEnumDef(bDefs, chipDefName, "board.schema.json", segmentPattern);
+    } else {
+      radioChipsByType[type] = null;
+    }
+  }
+  return {
+    arch: checkEnumDef(sDefs, "arch", "soc.schema.json"),
+    wifiGen: checkEnumDef(sDefs, "wifiGen", "soc.schema.json"),
+    wifiBand: checkEnumDef(sDefs, "wifiBand", "soc.schema.json"),
+    wifiPhy: checkEnumDef(sDefs, "wifiPhy", "soc.schema.json"),
+    btMode: checkEnumDef(sDefs, "btMode", "soc.schema.json"),
+    bleVersion: checkEnumDef(sDefs, "bleVersion", "soc.schema.json"),
+    ieee802154: checkEnumDef(sDefs, "ieee802154", "soc.schema.json"),
+    flashBus: checkEnumDef(bDefs, "flashBus", "board.schema.json"),
+    psramBus: checkEnumDef(bDefs, "psramBus", "board.schema.json"),
+    consoleType: checkEnumDef(bDefs, "consoleType", "board.schema.json"),
+    formFactor: checkEnumDef(bDefs, "formFactor", "board.schema.json", segmentPattern),
+    coprocessorLink: checkEnumDef(bDefs, "coprocessorLink", "board.schema.json", segmentPattern),
+    radioType,
+    radioChipsByType,
+    radioAllowedKeys,
+    loraBand: checkEnumDef(bDefs, "loraBand", "board.schema.json", /^\d+(\.\d+)?$/),
+    displayTech: checkEnumDef(bDefs, "displayTech", "board.schema.json", segmentPattern),
+    displayShape: checkEnumDef(bDefs, "displayShape", "board.schema.json", segmentPattern),
+    displayColor: checkEnumDef(bDefs, "displayColor", "board.schema.json", segmentPattern),
+    cameraSensor: checkEnumDef(bDefs, "cameraSensor", "board.schema.json", segmentPattern),
+  };
+}
+
+export const boardSchema = parseSchemaFile(
+  new URL("board.schema.json", schemaDir),
+  "schema/board.schema.json",
+);
+export const socSchema = parseSchemaFile(
+  new URL("soc.schema.json", schemaDir),
+  "schema/soc.schema.json",
+);
+
+// Canonical vocabulary read directly from schema/board.schema.json and
+// schema/soc.schema.json so CI validation and JSON Schema cannot drift.
+export const vocabulary = buildVocabulary(boardSchema, socSchema);
+
+const allowedBoardKeys = new Set(Object.keys(boardSchema.properties));
+const allowedSpecKeys = new Set(Object.keys(boardSchema.properties.spec.properties));
+const allowedHardwareKeys = Object.keys(boardSchema.properties.hardware.properties);
+const allowedSocKeys = Object.keys(socSchema.properties);
 const allowedDirEntries = new Set(["board.json", "photo.webp"]);
 const socFilePattern = /^(esp32[a-z0-9]*)\.json$/;
 const uartDefaultSocs = new Set(["esp32", "esp32s31"]);
+
+export async function validateSchemaFiles(rootDir) {
+  const dir = join(rootDir, "schema");
+  const boardRaw = JSON.parse(await readFile(join(dir, "board.schema.json"), "utf8"));
+  const socRaw = JSON.parse(await readFile(join(dir, "soc.schema.json"), "utf8"));
+  const checkedBoard = checkSchemaDocument(boardRaw, "schema/board.schema.json");
+  const checkedSoc = checkSchemaDocument(socRaw, "schema/soc.schema.json");
+  const vocab = buildVocabulary(checkedBoard, checkedSoc);
+  return { boardSchema: checkedBoard, socSchema: checkedSoc, vocabulary: vocab };
+}
 
 export function validateWebp(bytes, label = "photo.webp") {
   if (
@@ -241,15 +318,7 @@ function checkList(label, value, check) {
 export function validateHardware(id, raw) {
   if (raw === undefined) return {};
   const label = `Board ${id}: hardware`;
-  checkObject(label, raw, [
-    "form_factor",
-    "coprocessors",
-    "radios",
-    "displays",
-    "cameras",
-    "audio",
-    "power",
-  ]);
+  checkObject(label, raw, allowedHardwareKeys);
   if (raw.form_factor !== undefined)
     checkEnum(`${label}.form_factor`, raw.form_factor, vocabulary.formFactor);
   if (raw.coprocessors !== undefined)
@@ -261,14 +330,14 @@ export function validateHardware(id, raw) {
     });
   if (raw.radios !== undefined)
     checkList(`${label}.radios`, raw.radios, (at, item) => {
-      checkObject(at, item, ["type", "chip", "band"]);
+      if (!isObject(item)) throw new Error(`${at} must be a JSON object`);
       checkEnum(`${at}.type`, item.type, vocabulary.radioType);
-      const slug = typeof item.chip === "string" && segmentPattern.test(item.chip);
-      if (item.chip !== undefined && !slug) throw new Error(`${at}.chip must be a lowercase slug`);
+      checkObject(at, item, vocabulary.radioAllowedKeys[item.type]);
+      if (item.chip !== undefined) {
+        checkEnum(`${at}.chip`, item.chip, vocabulary.radioChipsByType[item.type]);
+      }
       if (item.band !== undefined) {
-        const mhz = (b) => typeof b === "string" && /^\d+(\.\d+)?$/.test(b);
-        if (!Array.isArray(item.band) || !item.band.every(mhz))
-          throw new Error(`${at}.band must be an array of MHz strings such as "868"`);
+        checkSet(`${at}.band`, item.band, vocabulary.loraBand);
       }
     });
   if (raw.displays !== undefined)
@@ -284,8 +353,7 @@ export function validateHardware(id, raw) {
   if (raw.cameras !== undefined)
     checkList(`${label}.cameras`, raw.cameras, (at, item) => {
       checkObject(at, item, ["sensor", "mp"]);
-      if (typeof item.sensor !== "string" || !segmentPattern.test(item.sensor))
-        throw new Error(`${at}.sensor must be a lowercase slug such as "ov5640"`);
+      checkEnum(`${at}.sensor`, item.sensor, vocabulary.cameraSensor);
       if (item.mp !== undefined) checkNumber(`${at}.mp`, item.mp, { min: 0.01 });
     });
   if (raw.audio !== undefined) {
@@ -308,7 +376,7 @@ export function validateHardware(id, raw) {
 export function validateSocProfile(id, raw) {
   if (!socPattern.test(id)) throw new Error(`Invalid SoC ID: ${id}`);
   const label = `SoC ${id}`;
-  checkObject(label, raw, ["name", "cpu", "wifi", "bt", "ieee802154"]);
+  checkObject(label, raw, allowedSocKeys);
   if (typeof raw.name !== "string" || !raw.name.trim())
     throw new Error(`${label}: name must be a non-empty string`);
   checkObject(`${label}.cpu`, raw.cpu, ["arch", "cores", "mhz"]);
@@ -364,6 +432,7 @@ export function checkBoardSocs(boards, socs) {
 }
 
 export async function loadCatalog(rootDir) {
+  await validateSchemaFiles(rootDir);
   const socs = await loadSocs(join(rootDir, "socs"));
   const boards = await loadBoards(join(rootDir, "boards"));
   checkBoardSocs(boards, socs);

@@ -1,0 +1,12 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["boards/*/*/board.json"],
+      "url": "./schema/board.schema.json"
+    },
+    {
+      "fileMatch": ["socs/*.json"],
+      "url": "./schema/soc.schema.json"
+    }
+  ]
+}

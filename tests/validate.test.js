@@ -11,6 +11,7 @@ import {
   loadSocs,
   validateBoardRecord,
   validateHardware,
+  validateSchemaFiles,
   validateSocProfile,
   validateWebp,
 } from "../scripts/catalog.mjs";
@@ -244,12 +245,27 @@ test("validateHardware keeps unknown apart from absent and checks every value", 
   bad({ form_factor: "box" }, /form_factor must be one of/);
   bad({ displays: [{ touch: true }] }, /displays\[0\].tech must be one of/);
   bad({ displays: [{ tech: "lcd", size: "2in" }] }, /size must be a number/);
-  bad({ radios: [{ type: "lora", band: [868] }] }, /MHz strings/);
-  bad({ cameras: [{ sensor: "OV5640" }] }, /lowercase slug/);
+  bad({ radios: [{ type: "lora", band: [868] }] }, /band\[\] must be one of/);
+  bad({ radios: [{ type: "lora", band: ["868", "868"] }] }, /duplicates/);
+  bad({ radios: [{ type: "lora", chip: "sx-1262" }] }, /chip must be one of/);
+  bad({ radios: [{ type: "ir", chip: "irm56384" }] }, /unexpected field "chip"/);
+  bad({ radios: [{ type: "nfc", band: ["868"] }] }, /unexpected field "band"/);
+  bad({ cameras: [{ sensor: "OV5640" }] }, /sensor must be one of/);
   bad({ audio: { mics: 1, speaker: "yes" } }, /speaker must be true or false/);
   bad({ coprocessors: [{ soc: "c6" }] }, /SoC ID/);
   bad({ wifi: { gen: "6" } }, /unexpected field "wifi"/);
   assert.throws(() => validateHardware("acme/x", []), /must be a JSON object/);
+});
+
+test("schema/board.schema.json and schema/soc.schema.json pass schema self-check", async () => {
+  const rootDir = fileURLToPath(new URL("..", import.meta.url));
+  const { boardSchema, socSchema, vocabulary } = await validateSchemaFiles(rootDir);
+  assert.equal(boardSchema.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.equal(socSchema.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.ok(vocabulary.cameraSensor.includes("ov5640"));
+  assert.ok(vocabulary.loraBand.includes("915"));
+  assert.ok(vocabulary.radioChipsByType.lora.includes("sx1262"));
+  assert.equal(vocabulary.radioChipsByType.ir, null);
 });
 
 test("every host and co-processor SoC needs a profile", async () => {
