@@ -15,8 +15,7 @@
     "form_factor": "enclosed",
     "radios": [
       {
-        "type": "ir",
-        "chip": "irm56384"
+        "type": "ir"
       },
       {
         "type": "nfc",
