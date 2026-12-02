@@ -9,5 +9,26 @@
     "flash_bus": "quad",
     "psram": null,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": false,
+        "size": 1.3,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

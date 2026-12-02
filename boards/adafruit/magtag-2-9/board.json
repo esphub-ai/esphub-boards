@@ -8,6 +8,28 @@
     "flash_mb": 4,
     "flash_bus": "quad",
     "psram": "quad",
+    "psram_mb": 2,
     "console": "usb-cdc"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "epaper",
+        "touch": false,
+        "size": 2.9,
+        "shape": "rect",
+        "color": "gray"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

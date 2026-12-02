@@ -8,6 +8,25 @@
     "flash_mb": 8,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "module",
+    "radios": [],
+    "displays": [],
+    "cameras": [
+      {
+        "sensor": "ov5640",
+        "mp": 5
+      }
+    ],
+    "audio": {
+      "mics": 1,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

@@ -7,7 +7,26 @@
     "soc": "esp32",
     "flash_mb": 16,
     "flash_bus": "quad",
-    "psram": null,
+    "psram": "quad",
+    "psram_mb": 8,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [],
+    "cameras": [
+      {
+        "sensor": "ov3660",
+        "mp": 3
+      }
+    ],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

@@ -8,6 +8,42 @@
     "flash_mb": 16,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [
+      {
+        "type": "lora",
+        "chip": "sx1262",
+        "band": [
+          "868",
+          "915",
+          "923"
+        ]
+      },
+      {
+        "type": "nfc",
+        "chip": "st25r3916"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "epaper",
+        "touch": true,
+        "size": 3.97,
+        "shape": "rect",
+        "color": "gray"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 1,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 1150
+    }
   }
 }

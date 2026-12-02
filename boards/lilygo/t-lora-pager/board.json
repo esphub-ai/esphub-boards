@@ -7,7 +7,47 @@
     "soc": "esp32s3",
     "flash_mb": 16,
     "flash_bus": "quad",
-    "psram": "octal",
+    "psram": "quad",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [
+      {
+        "type": "lora",
+        "band": [
+          "433",
+          "868",
+          "915",
+          "2400"
+        ]
+      },
+      {
+        "type": "gnss",
+        "chip": "mia-m10q"
+      },
+      {
+        "type": "nfc",
+        "chip": "st25r3916"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": false,
+        "size": 2.33,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 1,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 1500
+    }
   }
 }

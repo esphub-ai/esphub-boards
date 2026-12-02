@@ -9,5 +9,30 @@
     "flash_bus": "quad",
     "psram": null,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [
+      {
+        "type": "ir"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "led-matrix",
+        "touch": false,
+        "size": 0.8,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

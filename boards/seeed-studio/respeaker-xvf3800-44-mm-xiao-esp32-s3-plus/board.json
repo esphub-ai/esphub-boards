@@ -8,6 +8,20 @@
     "flash_mb": 16,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 4,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

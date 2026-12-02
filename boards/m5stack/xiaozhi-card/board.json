@@ -7,7 +7,34 @@
     "soc": "esp32s3",
     "flash_mb": 8,
     "flash_bus": "quad",
-    "psram": null,
+    "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [
+      {
+        "type": "cellular",
+        "chip": "ml307r-dl"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "epaper",
+        "touch": true,
+        "size": 2.7,
+        "shape": "rect",
+        "color": "mono"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 1,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 300
+    }
   }
 }

@@ -8,6 +8,36 @@
     "flash_mb": 16,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [
+      {
+        "type": "nfc",
+        "chip": "pn532"
+      },
+      {
+        "type": "ir"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": false,
+        "size": 1.9,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 1,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 1300
+    }
   }
 }
