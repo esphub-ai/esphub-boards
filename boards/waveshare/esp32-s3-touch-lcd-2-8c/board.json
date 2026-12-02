@@ -8,6 +8,28 @@
     "flash_mb": 16,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": true,
+        "size": 2.8,
+        "shape": "round",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

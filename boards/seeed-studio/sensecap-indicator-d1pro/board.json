@@ -7,7 +7,34 @@
     "soc": "esp32s3",
     "flash_mb": 8,
     "flash_bus": "quad",
-    "psram": null,
+    "psram": "octal",
+    "psram_mb": 8,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [
+      {
+        "type": "lora",
+        "chip": "sx1262"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": true,
+        "size": 3.95,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

@@ -8,6 +8,41 @@
     "flash_mb": 16,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "wearable",
+    "radios": [
+      {
+        "type": "lora",
+        "chip": "sx1262",
+        "band": [
+          "433",
+          "868",
+          "915"
+        ]
+      },
+      {
+        "type": "ir"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": true,
+        "size": 1.54,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 1,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 470
+    }
   }
 }

@@ -9,5 +9,28 @@
     "flash_bus": "quad",
     "psram": null,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "module",
+    "radios": [
+      {
+        "type": "lora",
+        "chip": "sx1262",
+        "band": [
+          "868",
+          "915",
+          "923"
+        ]
+      }
+    ],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

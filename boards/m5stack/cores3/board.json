@@ -7,7 +7,34 @@
     "soc": "esp32s3",
     "flash_mb": 16,
     "flash_bus": "quad",
-    "psram": "octal",
+    "psram": "quad",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": true,
+        "size": 2.0,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [
+      {
+        "sensor": "gc0308",
+        "mp": 0.3
+      }
+    ],
+    "audio": {
+      "mics": 2,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 500
+    }
   }
 }

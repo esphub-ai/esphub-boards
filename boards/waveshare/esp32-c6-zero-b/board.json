@@ -9,5 +9,18 @@
     "flash_bus": "quad",
     "psram": null,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "module",
+    "radios": [],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

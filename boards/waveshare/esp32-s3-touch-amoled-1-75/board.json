@@ -8,6 +8,28 @@
     "flash_mb": 16,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "amoled",
+        "touch": true,
+        "size": 1.75,
+        "shape": "round",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 2,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

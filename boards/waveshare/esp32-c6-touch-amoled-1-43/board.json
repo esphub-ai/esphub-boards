@@ -9,5 +9,26 @@
     "flash_bus": "quad",
     "psram": null,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "amoled",
+        "touch": true,
+        "size": 1.43,
+        "shape": "round",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 2,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

@@ -8,6 +8,34 @@
     "flash_mb": 16,
     "flash_bus": "quad",
     "psram": "octal",
+    "psram_mb": 8,
     "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [
+      {
+        "type": "cellular",
+        "chip": "sim7670g"
+      },
+      {
+        "type": "gnss",
+        "chip": "sim7670g"
+      }
+    ],
+    "displays": [],
+    "cameras": [
+      {
+        "sensor": "ov5640",
+        "mp": 5
+      }
+    ],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }

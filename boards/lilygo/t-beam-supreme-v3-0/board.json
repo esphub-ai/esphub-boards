@@ -7,7 +7,42 @@
     "soc": "esp32s3",
     "flash_mb": 8,
     "flash_bus": "quad",
-    "psram": "octal",
+    "psram": "quad",
+    "psram_mb": 8,
     "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [
+      {
+        "type": "lora",
+        "band": [
+          "433",
+          "868",
+          "915",
+          "923"
+        ]
+      },
+      {
+        "type": "gnss"
+      }
+    ],
+    "displays": [
+      {
+        "tech": "oled",
+        "touch": false,
+        "size": 1.3,
+        "shape": "rect",
+        "color": "mono"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
   }
 }
