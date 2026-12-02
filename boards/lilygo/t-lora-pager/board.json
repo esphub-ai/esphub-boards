@@ -7,7 +7,7 @@
     "soc": "esp32s3",
     "flash_mb": 16,
     "flash_bus": "quad",
-    "psram": "octal",
+    "psram": "quad",
     "psram_mb": 8,
     "console": "usb-serial-jtag"
   },
@@ -19,7 +19,8 @@
         "band": [
           "433",
           "868",
-          "915"
+          "915",
+          "2400"
         ]
       },
       {
