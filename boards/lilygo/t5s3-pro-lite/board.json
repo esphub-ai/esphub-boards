@@ -1,0 +1,35 @@
+{
+  "name": "T5 E-Paper S3 Pro Lite",
+  "model": "LILYGO T5 E-Paper S3 Pro Lite",
+  "product_url": "https://lilygo.cc/products/t5-e-paper-s3-pro-lite",
+  "bootloader": "esp32s3-16mb",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": "octal",
+    "psram_mb": 8,
+    "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "epaper",
+        "touch": true,
+        "size": 4.7,
+        "shape": "rect",
+        "color": "gray"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 1500
+    }
+  }
+}
