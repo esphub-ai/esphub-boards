@@ -1,0 +1,27 @@
+{
+  "name": "T-Encoder",
+  "model": "LILYGO T-Encoder",
+  "product_url": "https://lilygo.cc/products/t-encoder-esp32",
+  "bootloader": "esp32-8mb",
+  "spec": {
+    "soc": "esp32",
+    "flash_mb": 8,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "psram_mb": 2,
+    "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "devkit",
+    "radios": [],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
+  }
+}
