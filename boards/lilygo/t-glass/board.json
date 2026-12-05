@@ -1,0 +1,32 @@
+{
+  "name": "T-Glass",
+  "model": "LILYGO T-Glass",
+  "product_url": "https://lilygo.cc/products/t-glass",
+  "bootloader": "esp32s3-4mb",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "psram_mb": 2,
+    "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "wearable",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "amoled",
+        "touch": false,
+        "size": 1.1,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 1,
+      "speaker": false
+    }
+  }
+}
