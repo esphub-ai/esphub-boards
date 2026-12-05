@@ -14,7 +14,15 @@
   "hardware": {
     "form_factor": "devkit",
     "radios": [],
-    "displays": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": false,
+        "size": 1.14,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
     "cameras": [],
     "audio": {
       "mics": 0,
