@@ -1,0 +1,35 @@
+{
+  "name": "T-Dongle-S2",
+  "model": "LILYGO T-Dongle-S2",
+  "product_url": "https://lilygo.cc/products/t-dongle-esp32-s2-1-14-inch-lcd-board",
+  "bootloader": "esp32s2-4mb",
+  "spec": {
+    "soc": "esp32s2",
+    "flash_mb": 4,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "psram_mb": 8,
+    "console": "usb-cdc"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": false,
+        "size": 1.14,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
+  }
+}
