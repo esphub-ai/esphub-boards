@@ -1,0 +1,35 @@
+{
+  "name": "T-Dongle-C5",
+  "model": "LILYGO T-Dongle-C5",
+  "product_url": "https://lilygo.cc/products/t-dongle-c5",
+  "bootloader": "esp32c5-16mb",
+  "spec": {
+    "soc": "esp32c5",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": "quad",
+    "psram_mb": 8,
+    "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": false,
+        "size": 0.96,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
+  }
+}
