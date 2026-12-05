@@ -1,0 +1,35 @@
+{
+  "name": "reTerminal Sticky",
+  "model": "Seeed Studio reTerminal Sticky",
+  "product_url": "https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html",
+  "bootloader": "esp32s3-32mb-uart",
+  "spec": {
+    "soc": "esp32s3",
+    "flash_mb": 32,
+    "flash_bus": "quad",
+    "psram": "octal",
+    "psram_mb": 8,
+    "console": "uart"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "radios": [],
+    "displays": [
+      {
+        "tech": "epaper",
+        "touch": true,
+        "size": 3.97,
+        "shape": "rect",
+        "color": "gray"
+      }
+    ],
+    "cameras": [],
+    "audio": {
+      "mics": 1,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 750
+    }
+  }
+}
