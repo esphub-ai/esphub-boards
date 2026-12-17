@@ -1,0 +1,40 @@
+{
+  "name": "Tab5",
+  "model": "M5Stack Tab5",
+  "product_url": "https://docs.m5stack.com/en/core/Tab5",
+  "bootloader": "esp32p4-16mb-tab5",
+  "spec": {
+    "soc": "esp32p4",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": "octal",
+    "psram_mb": 32,
+    "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "enclosed",
+    "coprocessors": [
+      {
+        "soc": "esp32c6",
+        "via": "sdio"
+      }
+    ],
+    "radios": [],
+    "displays": [
+      {
+        "tech": "lcd",
+        "touch": true,
+        "size": 5.0,
+        "shape": "rect",
+        "color": "color"
+      }
+    ],
+    "audio": {
+      "mics": 2,
+      "speaker": true
+    },
+    "power": {
+      "battery_mah": 0
+    }
+  }
+}
