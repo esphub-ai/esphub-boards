@@ -1,0 +1,33 @@
+{
+  "name": "Stamp-P4X + C6",
+  "model": "M5Stack Stamp-P4X + Stamp-AddOn C6 For P4",
+  "product_url": "https://docs.m5stack.com/en/core/Stamp-P4X",
+  "bootloader": "esp32p4-16mb-stamp-p4x",
+  "spec": {
+    "soc": "esp32p4",
+    "flash_mb": 16,
+    "flash_bus": "quad",
+    "psram": "octal",
+    "psram_mb": 32,
+    "console": "usb-serial-jtag"
+  },
+  "hardware": {
+    "form_factor": "module",
+    "coprocessors": [
+      {
+        "soc": "esp32c6",
+        "via": "sdio"
+      }
+    ],
+    "radios": [],
+    "displays": [],
+    "cameras": [],
+    "audio": {
+      "mics": 0,
+      "speaker": false
+    },
+    "power": {
+      "battery_mah": 0
+    }
+  }
+}
